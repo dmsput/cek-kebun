@@ -48,14 +48,7 @@ Hijau tidak berarti petak sudah pasti sah: artinya tidak ditemukan masalah pada 
 
 ## Cara kerja
 
-```mermaid
-flowchart LR
-  A["Batas petak dan status dokumen"] --> C["Cek Kebun"]
-  B["Peta acuan: kawasan hutan, kehilangan tutupan, tahun tanam"] --> C
-  D["Ortofoto drone"] --> E["Model AI hitung pohon"] --> C
-  C --> S["Status hijau, kuning, merah"]
-  S --> T["Tindak lanjut, laporan per petak, CSV"]
-```
+![Alur Cek Kebun: batas petak, peta acuan, dan foto drone diperiksa menjadi status hijau, kuning, atau merah, lalu tindak lanjut](ringkasan/alur.svg)
 
 1. **Kumpulkan batas petak** (berkas GeoJSON) beserta status dokumennya.
 2. **Unggah** ke aplikasi. Berkas diproses di browser dan tidak dikirim ke server.

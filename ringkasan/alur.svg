@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="260" viewBox="0 0 940 260" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2a24">
+  <title>Alur Cek Kebun: batas petak, peta acuan, dan foto drone diperiksa menjadi status, lalu tindak lanjut</title>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d36"/></marker>
+  </defs>
+  <rect width="940" height="260" fill="#fff"/>
+
+  <g fill="#eef3ef" stroke="#1f4d36">
+    <rect x="10" y="15" width="240" height="64" rx="8"/>
+    <rect x="10" y="98" width="240" height="64" rx="8"/>
+    <rect x="10" y="181" width="240" height="64" rx="8"/>
+    <rect x="720" y="92" width="210" height="76" rx="8"/>
+  </g>
+  <rect x="320" y="92" width="140" height="76" rx="8" fill="#1f4d36"/>
+  <rect x="530" y="78" width="120" height="104" rx="8" fill="#fff" stroke="#1f4d36"/>
+
+  <g text-anchor="middle">
+    <text x="130" y="43">Batas petak</text><text x="130" y="63">dan status dokumen</text>
+    <text x="130" y="126">Peta acuan: kawasan hutan,</text><text x="130" y="146">kehilangan tutupan, tahun tanam</text>
+    <text x="130" y="209">Ortofoto drone, dihitung</text><text x="130" y="229">model AI (opsional)</text>
+    <text x="390" y="136" fill="#fff" font-size="18" font-weight="700">Cek Kebun</text>
+    <text x="825" y="124">Tindak lanjut, laporan</text><text x="825" y="144">per petak, dan CSV</text>
+  </g>
+
+  <circle cx="555" cy="102" r="9" fill="#22c55e"/><text x="573" y="107">Hijau</text>
+  <circle cx="555" cy="130" r="9" fill="#facc15"/><text x="573" y="135">Kuning</text>
+  <circle cx="555" cy="158" r="9" fill="#ef4444"/><text x="573" y="163">Merah</text>
+
+  <g fill="none" stroke="#1f4d36" stroke-width="2" marker-end="url(#p)">
+    <path d="M250 47C290 47 280 112 318 112"/>
+    <path d="M250 130H318"/>
+    <path d="M250 213C290 213 280 148 318 148"/>
+    <path d="M460 130H528"/>
+    <path d="M650 130H718"/>
+  </g>
+</svg>
