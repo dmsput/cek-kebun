@@ -41,41 +41,39 @@
   const muatGambar = (url) => new Promise((selesai, gagal) => {
     const g = new Image();
     const batas = setTimeout(() => gagal(new Error('habis waktu')), 8000);
-    g.crossOrigin = 'anonymous'; // supaya boleh disalin ke kanvas
-    g.onload = () => { clearTimeout(batas); selesai(g); };
+    g.alt = '';
+    g.onload = () => { clearTimeout(batas); g.decode().then(() => selesai(g), () => selesai(g)); };
     g.onerror = () => { clearTimeout(batas); gagal(new Error('gagal memuat')); };
     g.src = url;
   });
 
-  // Ubin citra satelit disatukan jadi satu gambar sebelum dicetak. Gagal = null, laporan tetap jadi tanpa citra.
+  // Ubin citra satelit dipasang sebagai <img> biasa di belakang sketsa, dan ditunggu sampai siap sebelum dicetak.
+  // Gagal = null, laporan tetap jadi tanpa citra.
   async function citra(fitur) {
     const { u, kiri, atas } = bingkai(fitur);
-    const rapat = 2; // piksel kanvas per satuan sketsa
     const tajam = Math.min(19, Math.ceil(Math.log2(u * 1.6 / 256)));
     // blankTile=false: server menjawab galat, bukan gambar "Map data not yet available", lalu dicoba tingkat di bawahnya
     for (let z = tajam; z >= Math.max(tajam - 4, 0); z--) {
-      const n = 2 ** z, kanvas = document.createElement('canvas');
-      kanvas.width = LEBAR * rapat;
-      kanvas.height = TINGGI * rapat;
-      const c = kanvas.getContext('2d'), sisi = u * rapat / n, ubin = [];
+      const n = 2 ** z, ubin = [];
       for (let ty = Math.floor(atas * n); ty <= Math.floor((atas + TINGGI / u) * n); ty++) {
         for (let tx = Math.floor(kiri * n); tx <= Math.floor((kiri + LEBAR / u) * n); tx++) {
           ubin.push(muatGambar('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/' +
-            `${z}/${ty}/${tx}?blankTile=false`).then((g) =>
-            c.drawImage(g, (tx / n - kiri) * u * rapat, (ty / n - atas) * u * rapat, sisi + 0.5, sisi + 0.5)));
+            `${z}/${ty}/${tx}?blankTile=false`).then((g) => {
+            // Posisi dalam persen terhadap kotak sketsa; sedikit dilebihkan supaya tidak ada celah antarubin
+            g.style.cssText = `left:${(tx / n - kiri) * u / LEBAR * 100}%;top:${(ty / n - atas) * u / TINGGI * 100}%;` +
+              `width:${u / n / LEBAR * 100 + 0.1}%;height:${u / n / TINGGI * 100 + 0.2}%`;
+            return g;
+          }));
         }
       }
       try {
-        await Promise.all(ubin);
-        const url = kanvas.toDataURL('image/jpeg', 0.85);
-        await muatGambar(url);
-        return url;
+        return await Promise.all(ubin);
       } catch (e) { /* tingkat ini tidak lengkap */ }
     }
     return null;
   }
 
-  // Sketsa digambar sendiri sebagai SVG: citra satelit (bila termuat) dengan peta acuan di atasnya
+  // Kotak sketsa: ubin citra satelit (bila termuat), lalu peta acuan sebagai SVG tembus pandang di atasnya
   function sketsa(r, semua, tampilan, latar) {
     const { u, kiri, atas, skala } = bingkai(r.fitur);
     const x = (bujur) => +((merkator(bujur, 0)[0] - kiri) * u).toFixed(1);
@@ -88,14 +86,12 @@
     };
     const d = (fitur) => poligon(fitur).filter(terlihat).map(jalur).join('');
 
-    const svg = bentuk('svg', { viewBox: `0 0 ${LEBAR} ${TINGGI}`, class: 'sketsa', role: 'img' });
+    const svg = bentuk('svg', { viewBox: `0 0 ${LEBAR} ${TINGGI}`, role: 'img' });
     const gambar = (fitur, gaya, induk = svg) => {
       const garis = d(fitur);
       if (garis) induk.append(bentuk('path', { d: garis, 'fill-rule': 'evenodd', ...gaya }));
     };
 
-    svg.append(bentuk('rect', { width: LEBAR, height: TINGGI, fill: '#fff' }));
-    if (latar) svg.append(bentuk('image', { href: latar, width: LEBAR, height: TINGGI }));
     // Abu-abu menutupi daerah di luar cakupan data acuan
     const topeng = bentuk('mask', { id: 'tanpa-data', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: LEBAR, height: TINGGI });
     topeng.append(bentuk('rect', { width: LEBAR, height: TINGGI, fill: '#fff' }));
@@ -120,7 +116,9 @@
       bentuk('rect', { x: LEBAR - 34, y: 8, width: 26, height: 40, fill: '#fff' }),
       bentuk('path', { d: `M${LEBAR - 21} 12l7 16h-14z`, fill: '#000' }),
       bentuk('text', { x: LEBAR - 21, y: 43, 'font-size': 13, 'text-anchor': 'middle' }, 'U'));
-    return svg;
+    const kotak = el('div', undefined, 'sketsa');
+    kotak.append(...(latar || []), svg);
+    return kotak;
   }
 
   function legenda() {
@@ -230,6 +228,7 @@
 
   async function cetak(isi) {
     susun({ ...isi, latar: await citra(isi.r.fitur) });
+    await new Promise((lanjut) => setTimeout(lanjut, 150)); // beri browser waktu menata halaman
     const judul = document.title;
     document.title = `Laporan ${isi.r.fitur.properties.id}`; // menjadi nama berkas bawaan saat disimpan sebagai PDF
     document.body.classList.add('cetak-laporan');
