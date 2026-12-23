@@ -41,6 +41,7 @@ Model baru, RF-DETR Nano (Apache-2.0):
 - [x] Daftar awal calon mitra di Pelalawan (`catatan/pra-mitra.md`)
 - [x] Cari syarat pakai data Satu Peta: tidak ditemukan, draf pertanyaan sudah dibuat
 - [x] Rangkum pilihan lisensi model
+- [x] Kode diunggah ke GitHub (publik, Apache-2.0): https://github.com/dmsput/cek-kebun
 
 ## Belum
 

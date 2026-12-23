@@ -1,0 +1,22 @@
+Cek Kebun
+Copyright 2026 dmsput
+
+Kode dan dokumentasi yang dibuat untuk proyek ini berlisensi Apache License 2.0 (berkas LICENSE).
+
+Tidak termasuk dalam lisensi Apache 2.0 tersebut:
+
+1. best-satu.pt (model lama, YOLOv8n): dibuat dengan Ultralytics, berlisensi AGPL-3.0
+   (https://www.ultralytics.com/license). Memakai skrip di ai/ bersama pustaka Ultralytics
+   (latih.py, atau model berkas .pt) juga tunduk pada syarat AGPL-3.0.
+
+2. Data dan turunannya milik pihak ketiga, mengikuti syarat masing-masing sumber:
+   - Kawasan hutan (acuan-pelalawan/): Satu Peta BIG, Penetapan Kawasan Hutan.
+     Syarat pakai ulang belum ditemukan; tanyakan ke sumbernya sebelum dipakai.
+   - Kehilangan tutupan pohon (acuan-pelalawan/): Hansen/UMD Global Forest Change v1.13, CC BY 4.0.
+   - Tahun tanam (acuan-pelalawan/): Descals et al. 2024, CC BY 4.0.
+   - Batas kabupaten: geoBoundaries, CC BY 3.0 IGO.
+   - contoh-deteksi/: diturunkan dari dataset OIL PALM USING UAV (Roboflow Universe), CC BY 4.0.
+   - uji-foto/: diturunkan dari OilPalm_Dataset.id, Mendeley Data, DOI 10.17632/xj4rs77c4j.1, CC BY 4.0.
+
+Model rfdetr-nano.onnx (di Release) memakai arsitektur RF-DETR Nano dari Roboflow (Apache-2.0)
+dan dilatih dengan dataset OIL PALM USING UAV (CC BY 4.0); sebutkan sumbernya bila dipakai.

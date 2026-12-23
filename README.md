@@ -82,3 +82,6 @@ Petak, nama, dan dokumen pekebun REKAAN. Lokasinya sengaja dipilih agar tiap atu
 ## Sumber data latih dan uji
 - Model hitung pohon dilatih dengan dataset [OIL PALM USING UAV](https://universe.roboflow.com/palm-oil-d5b7f/oil-palm-using-uav/dataset/1) (Roboflow Universe, CC BY 4.0). Berkas di `contoh-deteksi/` juga diturunkan untuk peragaan.
 - Foto uji di `uji-foto/`: OilPalm_Dataset.id, Mendeley Data, DOI [10.17632/xj4rs77c4j.1](https://doi.org/10.17632/xj4rs77c4j.1), CC BY 4.0. Gambar sudah diperkecil dan diberi tanda.
+
+## Lisensi
+Kode proyek ini berlisensi [Apache-2.0](LICENSE). Model lama `best-satu.pt` (AGPL-3.0) dan data pihak ketiga tidak termasuk; rinciannya di [NOTICE](NOTICE).
