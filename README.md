@@ -1,19 +1,110 @@
-# Cek Kebun (prototipe)
+# Cek Kebun
 
-Penyaringan awal petak kebun sawit: hijau, kuning, merah, beserta alasan dan tindak lanjut.
+Alat penyaringan awal petak kebun sawit: **mana yang siap, mana yang perlu dilengkapi, dan mana yang harus dicek di lapangan.**
 
-**Semua data contoh rekaan. Hasil bukan penetapan hukum.**
+**Coba langsung: <https://dmsput.github.io/cek-kebun/>**
+
+![Tampilan WebGIS Cek Kebun: delapan petak di atas citra satelit dengan status hijau, kuning, dan merah](ringkasan/tampilan-web.jpg)
+
+> Tahap prototipe. Peta acuan di Pelalawan (Riau) asli, tetapi **petak, nama, dan dokumen pekebun rekaan**. Hasilnya bukan penetapan hukum atau sertifikasi.
+
+## Masalah
+
+Pembeli dan pasar semakin sering meminta bukti **dari kebun mana** sawit berasal dan apakah lahannya bermasalah. Aturan Uni Eropa tentang produk bebas deforestasi (EUDR) meminta lokasi kebun serta bukti bahwa lahannya tidak dibuka dari hutan setelah 31 Desember 2020. Aturan ini berlaku mulai **30 Desember 2026** untuk usaha menengah dan besar, dan **30 Juni 2027** untuk usaha mikro dan kecil ([Komisi Eropa](https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en)).
+
+Di kebun rakyat, informasi itu sering belum siap:
+
+| Masalah | Akibatnya |
+|---|---|
+| Batas petak, surat lahan, dan STDB tercatat terpisah atau belum ada | Sulit tahu petak mana yang sudah lengkap |
+| Tidak jelas apakah petak bersinggungan dengan kawasan hutan | Risiko baru ketahuan saat mengajukan program atau menjual |
+| Riwayat pembukaan lahan tidak diperiksa | Pembeli tidak bisa memastikan hasil panen bebas deforestasi |
+| Umur tanaman tidak tercatat | Peremajaan sulit direncanakan |
+| Menghitung pohon di lapangan memakan waktu | Kerapatan tanam dan titik kosong jarang diketahui |
+| Memeriksa semua petak satu per satu mahal | Tenaga lapangan tidak tahu harus mulai dari mana |
+
+## Solusi
+
+Cek Kebun menggabungkan data petak dengan peta acuan, lalu memberi tiap petak satu status beserta **alasan** dan **tindak lanjutnya**.
+
+| Masalah | Yang dilakukan Cek Kebun |
+|---|---|
+| Dokumen tercecer | Memeriksa bukti lahan, STDB, dan selisih luas peta dengan luas di surat |
+| Kawasan hutan | Menumpang-susunkan petak dengan peta penetapan kawasan hutan |
+| Pembukaan lahan | Mencari kehilangan tutupan pohon setelah 2020 di dalam petak |
+| Umur tanaman | Memakai tahun tanam dari dokumen, atau perkiraan dari peta, lalu menandai calon peremajaan (25 tahun ke atas) |
+| Hitung pohon | Model AI menghitung pohon dari ortofoto drone |
+| Prioritas lapangan | Peta dan daftar berwarna, laporan per petak, dan unduhan CSV |
+
+### Arti status
+
+| Status | Artinya | Contoh temuan |
+|---|---|---|
+| 🟢 **Hijau** | Tidak ada temuan pada data yang diperiksa | |
+| 🟡 **Kuning** | Ada yang perlu dilengkapi atau dicocokkan | STDB belum ada, luas berbeda lebih dari 10%, batas tumpang tindih, data acuan tidak tersedia |
+| 🔴 **Merah** | Harus diverifikasi lebih dulu | Bersinggungan dengan kawasan hutan, ada kehilangan tutupan pohon setelah 2020 |
+
+Hijau tidak berarti petak sudah pasti sah: artinya tidak ditemukan masalah pada data yang tersedia. Data yang tidak ada tidak pernah dianggap aman.
+
+## Cara kerja
+
+```mermaid
+flowchart LR
+  A["Batas petak dan status dokumen"] --> C["Cek Kebun"]
+  B["Peta acuan: kawasan hutan, kehilangan tutupan, tahun tanam"] --> C
+  D["Ortofoto drone"] --> E["Model AI hitung pohon"] --> C
+  C --> S["Status hijau, kuning, merah"]
+  S --> T["Tindak lanjut, laporan per petak, CSV"]
+```
+
+1. **Kumpulkan batas petak** (berkas GeoJSON) beserta status dokumennya.
+2. **Unggah** ke aplikasi. Berkas diproses di browser dan tidak dikirim ke server.
+3. **Baca status dan alasannya**, lalu dahulukan petak merah dan kuning.
+4. **Cetak laporan** petak sebagai bekal ke lapangan, dan catat hasil pengecekan di lembar itu.
+5. **Perbaiki data**, lalu unggah lagi.
+
+Hitung pohon bersifat tambahan: aplikasi tetap bisa dipakai tanpa foto drone.
+
+## Penerapan
+
+Gambaran pemakaian berikut **belum diuji bersama pengguna**:
+
+| Pengguna | Contoh pemakaian |
+|---|---|
+| Koperasi, KUD, atau pendamping pekebun | Menyaring petak anggota sebelum mengurus STDB, peremajaan (PSR), atau sertifikasi ISPO |
+| Pabrik kelapa sawit atau pembeli buah | Menyaring petak pemasok dan menyiapkan daftar yang perlu diverifikasi |
+| Dinas perkebunan atau pendamping program | Menentukan petak yang didahulukan untuk kunjungan lapangan |
+
+**Contoh:** sebuah koperasi mengunggah batas petak anggotanya. Petak merah dicek dulu status kawasannya. Petak kuning dibagi menurut yang kurang, misalnya STDB atau surat lahan. Petak hijau berumur 25 tahun ke atas masuk daftar calon peremajaan.
+
+### Coba dalam satu menit
+
+1. Buka <https://dmsput.github.io/cek-kebun/>.
+2. Klik petak **R02** di daftar: statusnya merah, lengkap dengan alasannya.
+3. Klik **Cetak laporan**.
+4. Buka **Muat dan unduh data**, pilih **Data contoh**, lalu **Contoh pohon (rekaan)** untuk melihat hitungan pohon per petak.
+
+## Batasan
+
+- Peta kawasan hutan hanya memuat kawasan yang sudah ditetapkan. Tidak bersinggungan belum tentu di luar kawasan hutan.
+- Kehilangan tutupan pohon bisa berupa peremajaan sawit, bukan pembukaan hutan.
+- Peta acuan asli baru ada untuk Pelalawan. HGU dan gambut belum diperiksa.
+- Akurasi hitung pohon baru diuji pada data publik, belum terhadap hitungan lapangan.
+- Ambang aturan masih asumsi awal dan perlu disepakati dengan pengguna.
+- Belum ada penyimpanan data, akun, atau pembatasan akses.
+
+---
+
+# Dokumentasi teknis
 
 ## Menjalankan
 Versi web: <https://dmsput.github.io/cek-kebun/>
 
-Atau dari komputer sendiri:
-Klik dua kali `index.html`. Perlu internet (pustaka Leaflet dan Turf dari unpkg.com, peta dasar dari Esri atau OpenStreetMap).
+Dari komputer sendiri, klik dua kali `index.html`. Perlu internet (pustaka Leaflet dan Turf dari unpkg.com, peta dasar dari Esri atau OpenStreetMap). Uji aturan: buka `uji.html`.
 
 Peta memenuhi layar; daftar petak, rincian, dan tombol data ada di panel melayang (bisa dilipat). Pilihan peta dasar dan lapisan ada di ikon kanan atas (di ponsel kanan bawah).
 
 Citra satelit (Esri World Imagery) hanya latar: tanggalnya tidak diketahui dan tidak dipakai dalam penilaian. Periksa syarat pakai Esri sebelum dipakai komersial.
-Uji aturan: buka `uji.html`.
 
 ## Berkas
 | Berkas | Isi |
@@ -32,13 +123,6 @@ GeoJSON `FeatureCollection` berisi `Polygon` (WGS84), dengan properti:
 `id`, `nama`, `bukti_lahan`, `stdb` (`ada` / `proses` / `belum`), `luas_dokumen_ha`, `tahun_tanam`.
 
 Unggahan hanya mengganti petak. Peta acuan mengikuti tombol yang terakhir dipilih (Pelalawan atau data contoh); petak di luar wilayahnya berstatus kuning atau merah karena data acuan tidak tersedia.
-
-## Belum ada
-- Peta acuan HGU dan gambut, serta peta acuan asli di luar Pelalawan
-- Model AI untuk tutupan lahan dan tahun tanam (yang ada baru hitung pohon, lihat di bawah)
-- Penyimpanan data, akun, dan pembatasan akses
-- Daftar persyaratan resmi STDB, PSR, ISPO (tindak lanjut saat ini hanya contoh)
-- Aturan merah/kuning dan ambang batasnya adalah asumsi awal, perlu disepakati dengan mitra
 
 ## Model AI hitung pohon
 Model satu kelas, RF-DETR Nano (`colab/hasil/rfdetr-nano.onnx`, Apache-2.0). Blok uji, ambang 0.4: presisi 0.93, recall 0.91, total hitungan -1%, selisih rata-rata 3 pohon per gambar. Belum diuji terhadap hitungan lapangan.
