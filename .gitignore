@@ -1,0 +1,14 @@
+# Lingkungan Python
+.venv/
+__pycache__/
+
+# Unduhan pihak ketiga: besar, dan bisa diunduh ulang dari sumbernya
+Dataset/
+data-acuan/
+
+# Paket dan bobot dari Colab (model .onnx dan .pth di atas batas 100 MB GitHub)
+colab/*.zip
+colab/hasil/*.onnx
+colab/hasil/*.pth
+
+.claude/

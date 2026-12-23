@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Kebun (prototipe)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+  <header>
+    <h1>Cek Kebun</h1>
+    <p>Prototipe penyaringan awal petak sawit. <strong>Petak dan dokumen pekebun bersifat rekaan</strong>; hasil bukan penetapan hukum.</p>
+  </header>
+  <main>
+    <div id="peta"></div>
+    <aside>
+      <div id="ringkasan"></div>
+      <div class="tombol">
+        <label class="btn">Unggah petak (GeoJSON)<input id="unggah" type="file" accept=".geojson,.json" hidden></label>
+        <button id="pelalawan" class="btn">Pelalawan (peta asli)</button>
+        <button id="contoh" class="btn">Data contoh</button>
+        <button id="csv" class="btn">Unduh CSV</button>
+        <label class="btn">Unggah hasil deteksi pohon<input id="unggah-pohon" type="file" accept=".geojson,.json" hidden></label>
+        <button id="contoh-pohon" class="btn">Contoh pohon (rekaan)</button>
+      </div>
+      <p id="pesan" role="status"></p>
+      <table>
+        <thead><tr><th>Petak</th><th>Status</th><th>Luas (ha)</th><th>Umur</th><th>Pohon</th></tr></thead>
+        <tbody id="daftar"></tbody>
+      </table>
+      <section id="rincian">Klik petak di peta atau tabel untuk melihat rincian.</section>
+    </aside>
+  </main>
+  <footer>Sumber acuan Pelalawan: Penetapan Kawasan Hutan (Satu Peta BIG); Hansen/UMD Global Forest Change v1.13 (CC BY 4.0); tahun tanam Descals 2024 (CC BY 4.0); batas kabupaten geoBoundaries (CC BY 3.0 IGO).</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+  <script src="data-contoh.js"></script>
+  <script src="data-pelalawan.js"></script>
+  <script src="acuan-pelalawan/indeks.js"></script>
+  <script src="muat-acuan.js"></script>
+  <script src="aturan.js"></script>
+  <script src="pohon.js"></script>
+  <script src="laporan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cek Kebun: ringkasan untuk calon mitra</title>
+<style>
+  @page { size: A4; margin: 13mm; }
+  body { font: 10pt/1.4 "Segoe UI", Arial, sans-serif; color: #1c2420; margin: 0 auto; max-width: 184mm; }
+  h1 { font-size: 18pt; margin: 0; color: #1f4d36; }
+  h2 { font-size: 11pt; margin: 9px 0 3px; color: #1f4d36; }
+  p { margin: 3px 0; }
+  ul, ol { margin: 3px 0; padding-left: 17px; }
+  .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  img { display: block; width: 100%; max-width: 142mm; margin: 6px auto 2px; border: 1px solid #ccc; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Cek Kebun</h1>
+<p><strong>Penyaringan awal petak sawit pekebun:</strong> mana yang siap, mana yang perlu dilengkapi, mana yang harus dicek di lapangan. <small>Tahap prototipe, Desember 2026.</small></p>
+
+<h2>Masalah</h2>
+<p>Pembeli yang memasok pasar Uni Eropa perlu menunjukkan asal dan lokasi kebun serta bahwa lahannya tidak terkait deforestasi. Aturan EUDR berlaku 30 Desember 2026 untuk usaha menengah dan besar, dan 30 Juni 2027 untuk usaha mikro dan kecil. Di kebun rakyat, batas petak, STDB, dan surat lahan sering belum terkumpul di satu tempat.</p>
+
+<h2>Yang dilakukan Cek Kebun</h2>
+<p>Batas petak diunggah, lalu diperiksa terhadap kawasan hutan, kehilangan tutupan pohon setelah 2020, tumpang tindih, dan kelengkapan dokumen. Tiap petak diberi status <strong>hijau, kuning, atau merah</strong> beserta alasan dan tindak lanjutnya, ditambah perkiraan umur tanaman untuk rencana peremajaan.</p>
+<img src="tampilan.jpg" alt="Tampilan Cek Kebun dengan peta acuan Pelalawan">
+<p style="text-align:center"><small>Peta acuan asli di Pelalawan, Riau. Petak dan dokumen pekebun adalah rekaan.</small></p>
+
+<div class="dua">
+<div>
+<h2>Sudah bisa</h2>
+<ul>
+<li>Menilai petak dan mengunduh daftar (CSV).</li>
+<li>Menghitung pohon dari foto drone dengan model AI. Pada data uji publik, 85% pohon berlabel ditemukan dan total hitungan selisih sekitar 4%.</li>
+</ul>
+<h2>Belum bisa</h2>
+<ul>
+<li>Akurasi hitung pohon belum diuji di kebun lokal.</li>
+<li>Peta hutan hanya memuat kawasan yang sudah ditetapkan.</li>
+<li>Kehilangan tutupan pohon bisa berupa peremajaan sawit.</li>
+<li>Hasilnya bukan penetapan hukum atau sertifikasi.</li>
+</ul>
+</div>
+<div>
+<h2>Yang kami cari dari mitra uji coba</h2>
+<ul>
+<li>Batas 2–3 petak dan status dokumennya.</li>
+<li>Foto drone dan hitungan pohon manual, bila ada.</li>
+<li>Satu jam untuk mencoba dan memberi masukan.</li>
+</ul>
+<h2>Pertanyaan untuk Anda</h2>
+<ol>
+<li>Bagaimana sekarang memastikan petak pemasok tidak masuk kawasan hutan?</li>
+<li>Data petak apa yang sudah ada?</li>
+<li>Siapa yang akan memakai hasilnya?</li>
+<li>Hasil seperti apa yang layak dibayar, dan berapa?</li>
+</ol>
+</div>
+</div>
+<p style="margin-top:10px"><strong>Kontak:</strong> ______________________________</p>
+<p><small>Sumber peta: Satu Peta BIG (Penetapan Kawasan Hutan); Hansen/UMD Global Forest Change v1.13 (CC BY 4.0); Descals 2024, tahun tanam (CC BY 4.0); geoBoundaries (CC BY 3.0 IGO). Data latih model: "OIL PALM USING UAV" (CC BY 4.0).</small></p>
+</body>
+</html>

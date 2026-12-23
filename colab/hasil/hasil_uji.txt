@@ -1,0 +1,9 @@
+ambang terbaik menurut validasi: 0.7
+uji @0.1: presisi=0.792  recall=0.935  f1=0.858  selisih_total_%=17.988  selisih_per_gambar=12.363
+uji @0.2: presisi=0.878  recall=0.928  f1=0.902  selisih_total_%=5.718  selisih_per_gambar=4.457
+uji @0.3: presisi=0.909  recall=0.921  f1=0.915  selisih_total_%=1.379  selisih_per_gambar=2.802
+uji @0.4: presisi=0.926  recall=0.914  f1=0.920  selisih_total_%=-1.264  selisih_per_gambar=2.633
+uji @0.5: presisi=0.937  recall=0.905  f1=0.921  selisih_total_%=-3.401  selisih_per_gambar=3.098
+uji @0.6: presisi=0.947  recall=0.892  f1=0.919  selisih_total_%=-5.744  selisih_per_gambar=4.159
+uji @0.7: presisi=0.957  recall=0.867  f1=0.910  selisih_total_%=-9.382  selisih_per_gambar=6.496
+uji @0.8: presisi=0.976  recall=0.764  f1=0.857  selisih_total_%=-21.739  selisih_per_gambar=14.940

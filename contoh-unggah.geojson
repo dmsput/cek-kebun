@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "U1", "nama": "Contoh unggahan", "bukti_lahan": "SKT", "stdb": "proses", "luas_dokumen_ha": 2.09, "tahun_tanam": 2001 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[101.50507, 0.50338], [101.50637, 0.50338], [101.50637, 0.50468], [101.50507, 0.50468], [101.50507, 0.50338]]]
+      }
+    }
+  ]
+}

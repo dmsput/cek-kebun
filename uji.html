@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Uji aturan Cek Kebun</title></head>
+<body>
+<pre id="keluaran">Menjalankan...</pre>
+<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="data-contoh.js"></script>
+<script src="aturan.js"></script>
+<script src="data-pelalawan.js"></script>
+<script src="acuan-pelalawan/indeks.js"></script>
+<script src="muat-acuan.js"></script>
+<script>
+  const harapan = {
+    P01: ['hijau'], P02: ['hijau', 'calon peremajaan'], P03: ['merah', 'kawasan hutan'],
+    P04: ['merah', 'tutupan pohon 2022'], P05: ['hijau', 'tutupan pohon 2018'], P06: ['kuning', 'STDB belum'],
+    P07: ['kuning', 'Bukti lahan'], P08: ['kuning', 'berbeda dari surat'], P09: ['kuning', 'dengan P10'],
+    P10: ['kuning', 'dengan P09'], P11: ['kuning', 'Data acuan tidak tersedia'], P12: ['kuning', 'memotong dirinya']
+  };
+  const baris = [];
+  let gagal = 0;
+  const cek = (nama, lulus, info) => { if (!lulus) gagal++; baris.push(`${lulus ? 'LULUS' : 'GAGAL'}  ${nama}  ${info}`); };
+
+  CekKebun.nilaiSemua(DATA_CONTOH.petak, DATA_CONTOH.acuan).forEach(({ fitur, hasil }) => {
+    const [status, teks] = harapan[fitur.properties.id];
+    const semua = hasil.alasan.concat(hasil.catatan).join(' | ');
+    cek(fitur.properties.id, hasil.status === status && (!teks || semua.includes(teks)), `${hasil.status}: ${semua}`);
+  });
+
+  // Tanpa data acuan sama sekali, tidak boleh ada petak hijau
+  const kosong = { type: 'FeatureCollection', features: [] };
+  const tanpaAcuan = CekKebun.nilaiSemua(DATA_CONTOH.petak, { cakupan: kosong, hutan: kosong, kehilangan: kosong });
+  cek('tanpa acuan', tanpaAcuan.every((r) => r.hasil.status !== 'hijau'), 'tidak ada petak hijau');
+
+  // Peta acuan asli yang dimuat per ubin (petak demo rekaan di Pelalawan)
+  (async () => {
+    const asli = { R01: 'hijau', R02: 'merah', R03: 'merah', R04: 'hijau', R05: 'kuning', R06: 'merah', R07: 'hijau', R08: 'kuning' };
+    const ubin = await AcuanUbin.siapkan(DATA_PELALAWAN.petak);
+    CekKebun.nilaiSemua(DATA_PELALAWAN.petak, ubin.untuk).forEach(({ fitur, hasil }) => {
+      cek(fitur.properties.id, hasil.status === asli[fitur.properties.id], `${hasil.status}: ${hasil.alasan.join(' | ')}`);
+    });
+
+    const petakDi = (lon, lat) => ({ type: 'FeatureCollection', features: [{ type: 'Feature',
+      properties: { id: 'X', bukti_lahan: 'SHM', stdb: 'ada', luas_dokumen_ha: 1.94 },
+      geometry: { type: 'Polygon', coordinates: [[[lon, lat], [lon + 0.00125, lat], [lon + 0.00125, lat + 0.00125], [lon, lat + 0.00125], [lon, lat]]] } }] });
+    const luar = petakDi(100.0, 1.0);
+    const [hl] = CekKebun.nilaiSemua(luar, (await AcuanUbin.siapkan(luar)).untuk);
+    cek('di luar Pelalawan', hl.hasil.status === 'kuning' && hl.hasil.alasan.join().includes('Data acuan tidak tersedia'), hl.hasil.status);
+
+    baris.push('', gagal ? `${gagal} GAGAL` : 'SEMUA LULUS');
+    document.getElementById('keluaran').textContent = baris.join('\n');
+  })();
+</script>
+</body>
+</html>
