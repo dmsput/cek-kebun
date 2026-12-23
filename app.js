@@ -12,8 +12,11 @@
   const peta = L.map('peta', { zoomControl: false, attributionControl: true });
   peta.attributionControl.setPrefix(false);
   peta.attributionControl.addAttribution('Acuan: Satu Peta BIG · Hansen/UMD dan Descals (CC BY 4.0) · geoBoundaries (CC BY 3.0 IGO)');
+  // Di perdesaan citra Esri hanya sampai tingkat 18; di atasnya server mengirim gambar "Map data not yet available".
+  // maxNativeZoom membuat Leaflet memperbesar ubin tingkat 18, bukan meminta ubin yang tidak ada.
   const esri = (layanan, opsi) => L.tileLayer(
-    `https://server.arcgisonline.com/ArcGIS/rest/services/${layanan}/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, ...opsi });
+    `https://server.arcgisonline.com/ArcGIS/rest/services/${layanan}/MapServer/tile/{z}/{y}/{x}`,
+    { maxZoom: 19, maxNativeZoom: 18, ...opsi });
   const satelit = esri('World_Imagery', { attribution: 'Citra © Esri, Maxar, Earthstar Geographics' }).addTo(peta);
   const namaTempat = L.layerGroup([esri('Reference/World_Transportation'), esri('Reference/World_Boundaries_and_Places')]).addTo(peta);
   const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 });
