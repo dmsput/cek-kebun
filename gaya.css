@@ -77,10 +77,10 @@ tbody tr:hover, tbody tr.pilih { background: #eef3ef; }
   #laporan .legenda i { display: inline-block; width: 12px; height: 9px; margin-right: 4px; border: 1px solid #999; }
   #laporan .legenda i.garis { border: 3px solid #333; height: 11px; }
   #laporan .legenda i.lain { border: 1px solid #777; }
-  #laporan .legenda i.hutan { background: #adbfb5; }
-  #laporan .legenda i.baru { background: #c499d0; }
-  #laporan .legenda i.lama { background: #dfc397; }
-  #laporan .legenda i.kosong { background: #d7d7d7; }
+  #laporan .legenda i.hutan { background: #b5f0e6; border-color: #2ee6c5; }
+  #laporan .legenda i.baru { background: #ee95fc; }
+  #laporan .legenda i.lama { background: #ffe3b3; }
+  #laporan .legenda i.kosong { background: #b5b5b5; }
   #laporan th, #laporan td { padding: 2px 6px; }
   #laporan th { width: 40%; font-weight: 600; font-size: inherit; }
   #laporan .isian { margin-top: 8px; white-space: pre; }

@@ -109,7 +109,7 @@ Citra satelit (Esri World Imagery) hanya latar: tanggalnya tidak diketahui dan t
 | `contoh-unggah.geojson` | Contoh berkas unggahan |
 
 ## Laporan per petak
-Klik petak, lalu **Cetak laporan** di bawah rinciannya. Pilih "Simpan sebagai PDF" di dialog cetak untuk mendapat berkas. Isinya status dan alasannya, sketsa petak terhadap peta acuan, data dokumen, hitung pohon (bila ada), sumber data, dan baris catatan lapangan. Contoh: `ringkasan/contoh-laporan.pdf`.
+Klik petak, lalu **Cetak laporan** di bawah rinciannya. Pilih "Simpan sebagai PDF" di dialog cetak untuk mendapat berkas. Isinya status dan alasannya, sketsa petak terhadap peta acuan di atas citra satelit, data dokumen, hitung pohon (bila ada), sumber data, dan baris catatan lapangan. Contoh: `ringkasan/contoh-laporan.pdf`.
 
 ## Format unggahan
 GeoJSON `FeatureCollection` berisi `Polygon` (WGS84), dengan properti:

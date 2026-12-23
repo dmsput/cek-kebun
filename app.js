@@ -187,8 +187,14 @@
     ]);
     daftar('Tindak lanjut', h.tindakan);
     const cetak = el('button', 'Cetak laporan', 'btn cetak');
-    cetak.onclick = () => Laporan.cetak({ r, semua: hasil, tampilan: tampilanAktif, contoh: sumber === window.DATA_CONTOH,
-      berkas: berkasPetak, deteksi: deteksi && asalDeteksi });
+    cetak.onclick = async () => {
+      cetak.disabled = true;
+      cetak.textContent = 'Menyiapkan citra...';
+      await Laporan.cetak({ r, semua: hasil, tampilan: tampilanAktif, contoh: sumber === window.DATA_CONTOH,
+        berkas: berkasPetak, deteksi: deteksi && asalDeteksi });
+      cetak.disabled = false;
+      cetak.textContent = 'Cetak laporan';
+    };
     kotak.append(cetak);
     $('tampil-daftar').hidden = true;
     kotak.hidden = false;
