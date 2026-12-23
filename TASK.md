@@ -6,6 +6,7 @@ Keadaan per 23 Desember 2026. Centang `[x]` berarti sudah.
 
 ### Aplikasi
 - [x] Prototipe web: peta, tabel, rincian petak
+- [x] WebGIS satu layar penuh dengan citra satelit, tayang di https://dmsput.github.io/cek-kebun/
 - [x] Unggah batas petak (GeoJSON)
 - [x] Aturan status hijau, kuning, merah beserta alasan dan tindak lanjut
 - [x] Unduh CSV (isinya sudah diperiksa di Excel, termasuk format angka Indonesia)

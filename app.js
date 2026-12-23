@@ -1,5 +1,5 @@
 (function () {
-  const WARNA = { hijau: '#2f8f4e', kuning: '#d9a400', merah: '#c0392b' };
+  const WARNA = { hijau: '#22c55e', kuning: '#facc15', merah: '#ef4444' };
   const $ = (id) => document.getElementById(id);
   const el = (tag, teks, kelas) => {
     const e = document.createElement(tag);
@@ -8,27 +8,65 @@
     return e;
   };
 
-  const peta = L.map('peta', { attributionControl: true });
+  const sempit = window.matchMedia('(max-width: 700px)').matches;
+  const peta = L.map('peta', { zoomControl: false, attributionControl: true });
+  peta.attributionControl.setPrefix(false);
+  peta.attributionControl.addAttribution('Acuan: Satu Peta BIG · Hansen/UMD dan Descals (CC BY 4.0) · geoBoundaries (CC BY 3.0 IGO)');
+  const esri = (layanan, opsi) => L.tileLayer(
+    `https://server.arcgisonline.com/ArcGIS/rest/services/${layanan}/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 19, ...opsi });
+  const satelit = esri('World_Imagery', { attribution: 'Citra © Esri, Maxar, Earthstar Geographics' }).addTo(peta);
+  const namaTempat = L.layerGroup([esri('Reference/World_Transportation'), esri('Reference/World_Boundaries_and_Places')]).addTo(peta);
   const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 });
   let sumber = window.DATA_PELALAWAN, antrean = 0;
 
-  const lapisCakupan = L.geoJSON(null, { style: { color: '#555', weight: 1, dashArray: '6 4', fill: false }, interactive: false }).addTo(peta);
-  const lapisHutan = L.geoJSON(null, { style: { color: '#14532d', weight: 1, fillOpacity: 0.35 }, interactive: false }).addTo(peta);
+  const lapisCakupan = L.geoJSON(null, { style: { color: '#fff', weight: 1.5, dashArray: '6 4', fill: false }, interactive: false }).addTo(peta);
+  const lapisHutan = L.geoJSON(null, { style: { color: '#2ee6c5', weight: 1.5, fillOpacity: 0.3 }, interactive: false }).addTo(peta);
   // Pane sendiri di bawah petak: kanvasnya tidak menghalangi klik
   peta.createPane('acuan').style.zIndex = 350;
-  const lapisHilang = L.geoJSON(null, {
-    renderer: L.canvas({ pane: 'acuan' }),
-    style: (f) => ({ color: f.properties.tahun > 2020 ? '#7b1fa2' : '#888', stroke: !f.properties.ubin,
-      weight: 2, dashArray: '3 3', fillOpacity: f.properties.ubin ? 0.4 : 0.25 }),
-    interactive: false
-  }).addTo(peta);
+  const kanvasAcuan = L.canvas({ pane: 'acuan' });
+  const lapisKehilangan = (saring, warna) => L.geoJSON(null, {
+    renderer: kanvasAcuan, filter: (f) => saring(f.properties.tahun), interactive: false,
+    style: (f) => ({ color: warna, stroke: !f.properties.ubin, weight: 2, dashArray: '3 3', fillOpacity: f.properties.ubin ? 0.45 : 0.3 })
+  });
+  const batas = CekKebun.ATURAN.batasTahunDeforestasi;
+  const hilangBaru = lapisKehilangan((t) => t > batas, '#e040fb').addTo(peta);
+  // Kehilangan lama menutupi hampir seluruh citra, jadi mati sampai dinyalakan lewat pilihan lapisan
+  const hilangLama = lapisKehilangan((t) => t <= batas, '#ffa000');
   const lapisPetak = L.featureGroup().addTo(peta);
-
   const lapisPohon = L.layerGroup().addTo(peta);
 
-  L.control.layers({ 'Tanpa peta dasar': L.layerGroup().addTo(peta), 'OpenStreetMap': osm }, {
-    'Petak': lapisPetak, 'Pohon': lapisPohon, 'Kawasan hutan': lapisHutan, 'Kehilangan tutupan': lapisHilang, 'Cakupan data acuan': lapisCakupan
-  }, { collapsed: false }).addTo(peta);
+  L.control.layers({ 'Citra satelit': satelit, 'OpenStreetMap': osm, 'Tanpa peta dasar': L.layerGroup() }, {
+    'Nama tempat dan jalan': namaTempat, 'Petak': lapisPetak, 'Pohon': lapisPohon, 'Kawasan hutan': lapisHutan,
+    [`Kehilangan tutupan setelah ${batas}`]: hilangBaru, [`Kehilangan tutupan sampai ${batas}`]: hilangLama,
+    'Cakupan data acuan': lapisCakupan
+  }, { position: sempit ? 'bottomright' : 'topright' }).addTo(peta);
+  if (!sempit) L.control.zoom({ position: 'bottomright' }).addTo(peta);
+  L.control.scale({ position: 'bottomleft', imperial: false }).addTo(peta);
+
+  const legenda = L.control({ position: 'bottomright' });
+  legenda.onAdd = () => {
+    const kotak = el('div', undefined, 'tombol-legenda');
+    kotak.append(el('b', 'Legenda'));
+    [['border:3px solid ' + WARNA.hijau, 'Petak hijau'], ['border:3px solid ' + WARNA.kuning, 'Petak kuning'],
+      ['border:3px solid ' + WARNA.merah, 'Petak merah'], ['background:#2ee6c5', 'Kawasan hutan'],
+      ['background:#e040fb', `Kehilangan tutupan setelah ${batas}`], ['background:#ffa000', `Sampai ${batas} (mati bawaan)`],
+      ['border:1px dashed #555', 'Batas data acuan']].forEach(([gaya, teks]) => {
+      const baris = el('div'), tanda = el('i');
+      tanda.style.cssText = gaya;
+      baris.append(tanda, teks);
+      kotak.append(baris);
+    });
+    return kotak;
+  };
+  legenda.addTo(peta);
+
+  // Ruang peta yang tidak tertutup panel
+  const tepi = () => ({ paddingTopLeft: sempit ? [20, window.innerHeight * 0.58] : [380, 30], paddingBottomRight: [30, 30] });
+
+  function tampilDaftar() {
+    $('rincian').hidden = true;
+    $('tampil-daftar').hidden = false;
+  }
 
   const kanvas = L.canvas();
   let hasil = [], saringan = null, terpilih = null, deteksi = null;
@@ -79,14 +117,14 @@
     hasil = CekKebun.nilaiSemua(koleksi, acuan);
     tampilanAktif = tampilan;
     berkasPetak = berkas;
-    [[lapisCakupan, tampilan.cakupan], [lapisHutan, tampilan.hutan], [lapisHilang, tampilan.kehilangan]]
+    [[lapisCakupan, tampilan.cakupan], [lapisHutan, tampilan.hutan], [hilangBaru, tampilan.kehilangan], [hilangLama, tampilan.kehilangan]]
       .forEach(([lapis, data]) => lapis.clearLayers().addData(data));
     saringan = null;
     terpilih = null;
     hitungUlang();
-    $('rincian').textContent = 'Klik petak di peta atau tabel untuk melihat rincian.';
+    tampilDaftar();
     gambar();
-    peta.fitBounds(lapisPetak.getBounds().pad(0.15));
+    peta.fitBounds(lapisPetak.getBounds(), tepi());
     return true;
   }
 
@@ -106,8 +144,9 @@
     hasil.filter((r) => !saringan || r.hasil.status === saringan).forEach((r) => {
       const { id } = r.fitur.properties;
       const h = r.hasil;
-      L.geoJSON(r.fitur, { style: { color: WARNA[h.status], weight: r === terpilih ? 5 : 2, fillOpacity: 0.45 } })
-        .bindTooltip(el('span', String(id)), { permanent: true, direction: 'top' })
+      L.geoJSON(r.fitur, { style: { color: '#fff', weight: r === terpilih ? 9 : 5, fill: false }, interactive: false }).addTo(lapisPetak);
+      L.geoJSON(r.fitur, { style: { color: WARNA[h.status], weight: r === terpilih ? 5 : 3, fillOpacity: 0.3 } })
+        .bindTooltip(el('span', String(id)), { permanent: true, direction: 'top', offset: [0, -14], className: 'nama-petak' })
         .on('click', () => pilih(r))
         .addTo(lapisPetak);
 
@@ -126,8 +165,11 @@
   function pilih(r) {
     terpilih = r;
     gambar();
+    peta.fitBounds(L.geoJSON(r.fitur).getBounds(), { ...tepi(), maxZoom: 17 });
     const p = r.fitur.properties, h = r.hasil, kotak = $('rincian');
-    kotak.replaceChildren(el('h2', `${p.id} · ${p.nama || 'tanpa nama'}`), el('span', h.status, 'label ' + h.status));
+    const kembali = el('button', '← Semua petak', 'kembali');
+    kembali.onclick = () => { terpilih = null; gambar(); tampilDaftar(); };
+    kotak.replaceChildren(kembali, el('h2', `${p.id} · ${p.nama || 'tanpa nama'}`), el('span', h.status, 'label ' + h.status));
     const daftar = (judul, isi) => {
       if (!isi.length) return;
       const ul = el('ul');
@@ -135,7 +177,7 @@
       kotak.append(el('h3', judul), ul);
     };
     daftar('Alasan status', h.alasan.length ? h.alasan : ['Tidak ada temuan pada data yang diperiksa']);
-    daftar('Catatan', h.catatan);
+    daftar('Catatan', Laporan.ringkas(h.catatan));
     daftar('Hitung pohon', !deteksi ? ['Belum ada hasil deteksi'] : !r.pohon ? ['Petak tidak tercakup citra atau batasnya rusak'] : [
       `${r.pohon.hidup} pohon hidup, ${r.pohon.mati} mati`,
       `Kerapatan ${r.pohon.kerapatan.toFixed(0)} pohon/ha` + (r.pohon.jarang ? ` (di bawah ${HitungPohon.KERAPATAN_MINIMUM}, cek titik kosong)` : '')
@@ -145,7 +187,10 @@
     cetak.onclick = () => Laporan.cetak({ r, semua: hasil, tampilan: tampilanAktif, contoh: sumber === window.DATA_CONTOH,
       berkas: berkasPetak, deteksi: deteksi && asalDeteksi });
     kotak.append(cetak);
-    kotak.scrollIntoView({ block: 'nearest' });
+    $('tampil-daftar').hidden = true;
+    kotak.hidden = false;
+    kotak.scrollTop = 0;
+    $('panel').classList.remove('terlipat');
   }
 
   // Cegah isi sel dibaca sebagai rumus oleh Excel
@@ -219,6 +264,13 @@
   $('contoh-pohon').onclick = () => {
     $('pesan').textContent = 'Titik pohon contoh bersifat REKAAN, bukan keluaran model AI.';
     pakaiDeteksi(window.DATA_CONTOH.deteksi, { rekaan: true });
+  };
+
+  $('lipat').onclick = () => {
+    const terlipat = $('panel').classList.toggle('terlipat');
+    $('lipat').textContent = terlipat ? '+' : '–';
+    $('lipat').setAttribute('aria-expanded', String(!terlipat));
+    $('lipat').setAttribute('aria-label', terlipat ? 'Tampilkan panel' : 'Sembunyikan panel');
   };
 
   $('contoh').onclick = () => pakaiSumber(window.DATA_CONTOH);

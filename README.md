@@ -5,7 +5,14 @@ Penyaringan awal petak kebun sawit: hijau, kuning, merah, beserta alasan dan tin
 **Semua data contoh rekaan. Hasil bukan penetapan hukum.**
 
 ## Menjalankan
-Klik dua kali `index.html`. Perlu internet (pustaka Leaflet dan Turf diambil dari unpkg.com).
+Versi web: <https://dmsput.github.io/cek-kebun/>
+
+Atau dari komputer sendiri:
+Klik dua kali `index.html`. Perlu internet (pustaka Leaflet dan Turf dari unpkg.com, peta dasar dari Esri atau OpenStreetMap).
+
+Peta memenuhi layar; daftar petak, rincian, dan tombol data ada di panel melayang (bisa dilipat). Pilihan peta dasar dan lapisan ada di ikon kanan atas (di ponsel kanan bawah).
+
+Citra satelit (Esri World Imagery) hanya latar: tanggalnya tidak diketahui dan tidak dipakai dalam penilaian. Periksa syarat pakai Esri sebelum dipakai komersial.
 Uji aturan: buka `uji.html`.
 
 ## Berkas

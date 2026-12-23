@@ -181,5 +181,5 @@
     root.print();
   }
 
-  root.Laporan = { cetak };
+  root.Laporan = { cetak, ringkas };
 })(window);
