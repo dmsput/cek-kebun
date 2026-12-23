@@ -75,6 +75,10 @@ Ubin dan `data-pelalawan.js` dibuat ulang dengan:
 Petak, nama, dan dokumen pekebun REKAAN. Lokasinya sengaja dipilih agar tiap aturan teruji, jadi proporsi hijau/kuning/merah tidak menggambarkan Pelalawan.
 
 ## Yang tidak ada di repositori
-- `colab/hasil/rfdetr-nano.onnx` dan `checkpoint_best_total.pth` (di atas batas ukuran GitHub). Ambil dari Google Drive hasil latihan, atau latih ulang dengan `colab/latih_rfdetr.ipynb`.
+- `colab/hasil/rfdetr-nano.onnx` dan `checkpoint_best_total.pth` (di atas batas ukuran GitHub). `rfdetr-nano.onnx` bisa diunduh dari [Release model-v1](https://github.com/dmsput/cek-kebun/releases/tag/model-v1); simpan di `colab/hasil/`. Berkas `.pth` tidak disertakan; latih ulang dengan `colab/latih_rfdetr.ipynb` bila perlu.
 - `Dataset/` (dataset pohon dari Roboflow) dan `data-acuan/` (berkas mentah peta dan foto drone): unduh dari sumbernya.
 - `.venv/`: buat dengan `py -m venv .venv`, lalu `.venv\Scripts\python -m pip install -r ai\requirements.txt`.
+
+## Sumber data latih dan uji
+- Model hitung pohon dilatih dengan dataset [OIL PALM USING UAV](https://universe.roboflow.com/palm-oil-d5b7f/oil-palm-using-uav/dataset/1) (Roboflow Universe, CC BY 4.0). Berkas di `contoh-deteksi/` juga diturunkan untuk peragaan.
+- Foto uji di `uji-foto/`: OilPalm_Dataset.id, Mendeley Data, DOI [10.17632/xj4rs77c4j.1](https://doi.org/10.17632/xj4rs77c4j.1), CC BY 4.0. Gambar sudah diperkecil dan diberi tanda.
